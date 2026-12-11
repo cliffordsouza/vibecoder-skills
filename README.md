@@ -127,6 +127,34 @@ Last updated: 2026-10-08
 - **Best used for:** Accessible interactive widgets (selects, comboboxes, dialogs, command palettes, tabs, menus) where you want correct keyboard/focus/ARIA without a visual style imposed, so it **suits internal tools and dashboards** as well as marketing sites. Beta, so pin the version.
 - **How to pull in:** `npm install @ui-sdk/react @ui-sdk/core` (swap the adapter for vue/svelte/solid/web), then the skill: `npx skills add vercel-labs/ui --skill ui-sdk -g`.
 
+### Liquid Glass UI (bilalgursen/liquid-glass) ✅ INSTALLED (skill)
+- **Link:** https://github.com/bilalgursen/liquid-glass (site: https://liquidglass.onemorethink.dev)
+- **Type:** React component kit (MIT, ~5.6k stars) + agent skill **`liquid-glass`** installed at `~/.claude/skills/liquid-glass` (trigger is already specific: liquid glass, glassmorphism with refraction, glass controls)
+- **What it is:** Glass buttons, tabs, sliders, switches, menus, popovers, dialogs, toasts, accordions, selects, search and date pickers drawn in WebGL2 with real refraction and spring motion. Copy-the-source via the shadcn CLI; behaviour comes from UI SDK. Needs React 19, Tailwind v4 and an `@/` alias.
+- **Best used for:** Consumer and marketing screens that want an Apple-style glass look. It is WebGL, so use it sparingly in internal tools and keep an eye on performance.
+- **How to pull in:** skill `npx skills add bilalgursen/liquid-glass -g`; components `npx shadcn@latest add https://liquidglass.onemorethink.dev/r/<item>.json`. The skill tells the agent to copy the files verbatim, not re-implement the shader.
+
+### affectUI
+- **Link:** https://affectui.com/
+- **Type:** React component library (site)
+- **What it is:** 150+ agent-ready React components, screens and blocks for AI products and SaaS. One file each, no dependencies; add them yourself or let Claude, Cursor or v0 do it.
+- **Best used for:** AI-product and SaaS interfaces where an agent drops in whole screens or blocks. Complements Beautiful UI and Kobra.
+- **How to pull in:** Copy from the site.
+
+### Bencho
+- **Link:** https://bencho.dev/
+- **Type:** React component library (site)
+- **What it is:** Interactive UI components and micro-interactions for React, live and tweakable on the page, then copied into your project.
+- **Best used for:** Adding one polished interaction to an existing React app.
+- **How to pull in:** Tweak on the site, copy the code.
+
+### BoardUI
+- **Link:** https://boardui.com/
+- **Type:** React design system (site; free source plus paid Pro templates)
+- **What it is:** 105 React components (19 chart cards) for agentic products and data-rich dashboards, on Tailwind CSS with editable source, plus 20 Pro templates.
+- **Best used for:** Dashboards and data-heavy internal tools. A better fit for the Radix portals than the landing-only libraries.
+- **How to pull in:** Copy from the site; Pro templates are paid.
+
 ### toggles.dev
 - **Link:** https://toggles.dev/
 - **Type:** Component snippets (theme toggles)
@@ -188,6 +216,13 @@ Last updated: 2026-10-08
 - **Installed as:** skill only. **Not done on purpose:** the design hook (`npx impeccable install` offers one that scans every UI file the agent edits and edits settings) and live mode (opens the dev server with an overlay and may run the `codex`/`claude` CLI). Say so if you want either. The skill's `description` was narrowed so it fires only when Impeccable or one of its commands is named, otherwise its broad "improve any frontend" trigger would load it on all UI work.
 - **Heads-up:** the first engine command downloads a prebuilt `impeccable` binary from the project's GitHub releases into `~/.impeccable/bin/` (checksummed via `engine-checksums.txt`). Nothing has been run yet, so nothing was downloaded. Detector without the skill: `npx impeccable detect src/`.
 - **How to pull in:** `npx skills add pbakaus/impeccable --skill impeccable -g` (then per project: `/impeccable init`).
+
+### StyleMoth
+- **Link:** https://stylemoth.com/
+- **Type:** Design-system service (site, MCP, free tier plus Pro)
+- **What it is:** Design systems taken from real websites, delivered as DESIGN.md files, tokens and guides, plus an MCP so a coding agent can pick a direction and build to its rules. 15 systems are free; Pro is paid. Its guides pair it with Impeccable, Anthropic frontend-design and Vercel web-design-guidelines.
+- **Best used for:** Giving an agent a concrete design direction before it builds a page. Compare with Refero Styles (similar DESIGN.md idea). The MCP is not connected here; ask before connecting.
+- **How to pull in:** Download files from the site, or connect its MCP per the site guide.
 
 ### visualize
 - **Link:** https://github.com/display-dev/visualize
@@ -383,6 +418,13 @@ Non-code resources — fonts, galleries, portfolio media.
 - **Best used for:** Sourcing a typeface fast without licensing hassle. Confirm each font's license before commercial use.
 - **How to pull in:** Download from the listing.
 
+### HorizonX
+- **Link:** https://horizonx.so/
+- **Type:** Asset library (site)
+- **What it is:** Animated shader backgrounds, textures, mockups, Figma UI kits and interactive React components for vibe coders, made to use in Claude Code, Cursor, Codex and Lovable.
+- **Best used for:** Backgrounds and visual assets on landing pages and marketing surfaces. Landing-style, so keep it out of internal tools.
+- **How to pull in:** Download or copy from the site.
+
 ### Inspiration galleries & directories (browse-only — no code/skill)
 Direction-setting references before a new UI/brand surface. All browse-only; I can fetch specific listings/categories on request. For something *actionable* (a style you can apply), use Refero Styles below.
 - **mkdir.directory** (https://mkdir.directory/) — **start here**: a directory of ~30 inspiration galleries; use it to pick the right gallery for the job. Most are generic "pretty site" galleries (Awwwards, Siteinspire, Land-book, The FWA, CSS Design Awards) that overlap Inspora/SEESAW — but it also indexes **element/section-specific** ones worth grabbing targeted refs from mid-build: **CollectUI** (by element), **Navbar Gallery**, **Footer.design**, **404s**, **Unsection** (page *sections* — pairs with the anti-slop header rule), **One Page Love** / **SaaS Landing Page** / **Saaspo** (landing), **Dark Mode Design**, **GSAP/Lenis Showcase** (motion). No need to catalog these individually — reach them through mkdir.
@@ -390,6 +432,10 @@ Direction-setting references before a new UI/brand surface. All browse-only; I c
 - **Inspora** (https://inspora.design/) — curated work across Web, Branding, Product, Motion, Illustration, 3D, Print.
 - **SEESAW** (https://www.seesaw.website/) — hand-picked sites, daily, filterable (Design, Portfolios, AI, Fintech…); lots of portfolios + new launches.
 - **recent.design** (https://recent.design/) — broad across mediums: web/branding/motion/illustration/poster/print, launch videos, OG images, app screenshots & icons.
+- **60fps.design** (https://60fps.design/) - real iOS app interactions, recorded and broken down frame by frame. Study how great mobile animation moves.
+- **Land-book** (https://land-book.com/) - website and landing-page design inspiration (blocks bots, so open it in a browser).
+- **Saaspo** (https://saaspo.com/) - SaaS website designs, for marketing sites and pricing pages (blocks bots, so open it in a browser).
+- **Footer.design** (https://footer.design/) - curated gallery of website footers, sortable by type and style.
 
 ### Emergent Mind Labs - canvas demos and chart prompts (browse + copy a prompt)
 Two galleries from the same maker. Neither has an API, MCP server, skill or installable code; the value is a working reference plus a prompt you paste into a coding agent. No licence is stated, so rebuild from the idea instead of copying their prompt or source into a product.
@@ -530,6 +576,9 @@ Source: https://x.com/RoundtableSpace/status/2110255627704455591 (2026-10-14), p
 | More agent-ready React components | KokonutUI |
 | Animated React components + agent/chat UI blocks (shadcn registry, MCP) | beUI |
 | Accessible headless widgets (keyboard, focus, ARIA) in any framework | UI SDK (vercel-labs/ui) |
+| Apple-style glass controls in React (WebGL) | Liquid Glass UI |
+| Dashboard component system (charts, cards) | BoardUI |
+| Design systems from real sites as DESIGN.md + MCP | StyleMoth |
 | Design critique / audit / polish vocabulary + slop detector for an existing UI | Impeccable (pbakaus/impeccable) |
 | Dark-mode toggle icon | toggles.dev |
 | A distinct look for a chart, or a canvas/physics starting point | Emergent Mind Labs (chart prompts, 500 canvas demos) |
